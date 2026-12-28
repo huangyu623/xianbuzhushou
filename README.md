@@ -4,6 +4,7 @@
 
 - 更新清单：https://raw.githubusercontent.com/huangyu623/xianbuzhushou/main/xianbu-update.json
 - 发布页：https://github.com/huangyu623/xianbuzhushou/releases
+- 官网：https://huangyu623.github.io/xianbuzhushou/
 - 当前版本：v2.37
 
 安装包在 Releases 中：
