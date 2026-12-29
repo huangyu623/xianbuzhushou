@@ -1,7 +1,7 @@
 /* 仙布助手官网：同步 GitHub 更新源、渲染更新记录、复制哈希 */
 (function () {
   'use strict';
-  var FEED_URL = 'https://raw.githubusercontent.com/huangyu623/xianbuzhushou/main/xianbu-update.json';
+  var FEED_URL = 'https://raw.githubusercontent.com/huangyu623/xianbuzhushou/refs/heads/main/xianbu-update.json';
   var REPO_URL = 'https://github.com/huangyu623/xianbuzhushou';
   var FALLBACK = {
     version: '2.60',
