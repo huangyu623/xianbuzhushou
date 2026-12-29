@@ -4,9 +4,9 @@
   var FEED_URL = 'https://raw.githubusercontent.com/huangyu623/xianbuzhushou/main/xianbu-update.json';
   var REPO_URL = 'https://github.com/huangyu623/xianbuzhushou';
   var FALLBACK = {
-    version: '2.58',
-    sha256: '5139C3A773763C334BB90BAA09AC1B38777F3D7E5E0D3402B6ABF9364D82CC46',
-    mobile_sha256: '0529A639A7DA1F936D6CC84729B42EB3FB03ED923D47C5AF6D82DF36CF0FCDC0'
+    version: '2.60',
+    sha256: '062C7125A08A69D6D3B7F9668983E9E0F7136035C4D3AFE30831E1E37E4F0482',
+    mobile_sha256: 'ABB11282CC051C51AB615870F8A1FC66F8AF15C95F8A54D128A6B9019707B973'
   };
 
   function $(selector) { return document.querySelector(selector); }
