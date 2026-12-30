@@ -1,12 +1,16 @@
 /* 仙布助手官网：同步 GitHub 更新源、渲染更新记录、复制哈希 */
 (function () {
   'use strict';
-  var FEED_URL = 'https://raw.githubusercontent.com/huangyu623/xianbuzhushou/refs/heads/main/xianbu-update.json';
+  var FEED_URLS = [
+    'xianbu-update.json',
+    'https://huangyu623.github.io/xianbuzhushou/xianbu-update.json',
+    'https://raw.githubusercontent.com/huangyu623/xianbuzhushou/refs/heads/main/xianbu-update.json'
+  ];
   var REPO_URL = 'https://github.com/huangyu623/xianbuzhushou';
   var FALLBACK = {
-    version: '2.60',
-    sha256: '062C7125A08A69D6D3B7F9668983E9E0F7136035C4D3AFE30831E1E37E4F0482',
-    mobile_sha256: 'ABB11282CC051C51AB615870F8A1FC66F8AF15C95F8A54D128A6B9019707B973'
+    version: '3.00',
+    sha256: '0BAA7ADB06D62B9FFB40D3A8B48420F1BF7AD79B472273C6530013EA15CEC16F',
+    mobile_sha256: '1A647700AE611B3035E75CD8851D7BA2CD5A231EFBFC37E2D068C47BFF574275'
   };
 
   function $(selector) { return document.querySelector(selector); }
@@ -144,17 +148,22 @@
     }
   }
 
+  function fetchFeed(index) {
+    if (index >= FEED_URLS.length) return Promise.reject(new Error('all feeds failed'));
+    var url = FEED_URLS[index] + (FEED_URLS[index].indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
+    return fetch(url, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).catch(function () { return fetchFeed(index + 1); });
+  }
+
   function boot() {
     $all('[data-copy]').forEach(function (btn) {
       btn.addEventListener('click', function () { copyHash(btn.getAttribute('data-copy'), btn); });
     });
 
     setSync('正在同步 GitHub…', false);
-    fetch(FEED_URL + '?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
+    fetchFeed(0)
       .then(function (data) {
         var v = hydrate(data);
         setSync('已同步 GitHub · ' + v, false);
