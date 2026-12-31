@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>仙布助手 · Poke'Catch 玩家辅助</title>
-  <meta name="description" content="仙布助手 v3.36：Poke'Catch 玩家辅助扩展。懒人一键新增「徽章擦亮」——自动打开已解锁地区的徽章盒，模拟页面滑动把已获得徽章擦到闪烁；另有新培育屋自动孵蛋、精英预测/一键精英、口味、升阶、交换、自动吃果、模型工坊与手机适配。">
+  <meta name="description" content="仙布助手 v3.40：Poke'Catch 玩家辅助扩展。定点循环「指定宝可梦」未命中保护默认 20 次、面板可配 1–200，蛛面板并入主扩展；培育屋双辅助位蛋闪与排班修正；条件威力按线上 0.6.41 重算；另有新培育屋自动孵蛋、精英预测/一键精英、口味、升阶、交换、模型工坊与手机适配。">
   <meta name="theme-color" content="#fff8fa">
   <meta property="og:type" content="website">
   <meta property="og:title" content="仙布助手 · Poke'Catch 玩家辅助">
-  <meta property="og:description" content="一键培育 + 精英预测（捕捉预测）+ 懒人一键徽章擦亮，一个面板覆盖 Poke'Catch 日常：新培育屋自动孵蛋、K 命中列表与垫刀、一键精英按顺序挑战、徽章盒模拟滑动擦亮；无需注册、不额外上传存档。">
+  <meta property="og:description" content="一键培育 + 精英预测（捕捉预测）+ 定点循环与蛛面板，一个面板覆盖 Poke'Catch 日常：新培育屋自动孵蛋与双辅助位蛋闪、K 命中列表与垫刀、一键精英按顺序挑战、指定宝可梦定点循环；无需注册、不额外上传存档。">
   <meta property="og:url" content="https://huangyu623.github.io/xianbuzhushou/">
   <meta property="og:image" content="https://huangyu623.github.io/xianbuzhushou/assets/img/logo-192.png">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
@@ -36,7 +36,7 @@
     </nav>
     <div class="nav-actions">
       <a class="nav-gh" href="https://github.com/huangyu623/xianbuzhushou" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn btn-sm btn-primary" href="#download">下载 <span data-version>v3.36</span></a>
+      <a class="btn btn-sm btn-primary" href="#download">下载 <span data-version>v3.40</span></a>
     </div>
   </div>
 </header>
@@ -45,16 +45,16 @@
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> Poke'Catch 玩家辅助 <em>·</em> <span data-version>v3.36</span></div>
+        <div class="eyebrow"><span class="pulse"></span> Poke'Catch 玩家辅助 <em>·</em> <span data-version>v3.40</span></div>
         <h1>仙布<span>助手</span></h1>
-        <p class="hero-sub">一键培育，精英预测，徽章擦亮，一个面板全搞定。</p>
-        <p class="lead"><b>一键培育</b>适配新培育屋：百变怪自动进辅助位、自动收蛋/孵蛋/喂加速果与闪果，寄放位百变怪参与蛋闪预测，满级时间适配新卡片；<b>精英预测（捕捉预测）</b>提供 K 命中列表、标签筛选、垫刀，以及「一键精英」子页的神兽/联盟列表、1–5 阶详情、最佳配队与按勾选顺序挑战；另有口味、升阶、交换、自动吃果、模型工坊与手机适配，无需注册、不额外上传存档。v3.36 懒人一键新增<b>「徽章擦亮」</b>：自动打开已解锁地区的徽章盒，模拟页面滑动把已获得徽章擦到闪烁档位。</p>
+        <p class="hero-sub">一键培育，精英预测，定点循环，一个面板全搞定。</p>
+        <p class="lead"><b>一键培育</b>适配新培育屋：百变怪自动进辅助位、自动收蛋/孵蛋/喂加速果与闪果，蛋闪预测按双辅助位校正（只取第一个有效 eggs 位、百变怪必须异色）；<b>精英预测（捕捉预测）</b>提供 K 命中列表、标签筛选、垫刀，以及「一键精英」子页的神兽/联盟列表、1–5 阶详情、最佳配队与按勾选顺序挑战；<b>蛛面板</b>并入主扩展，定点循环支持「指定宝可梦」与未命中保护（默认连续 20 次遭遇，可在面板调整）；另有口味、升阶、交换、自动吃果、模型工坊与手机适配，无需注册、不额外上传存档。</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" data-zip-url href="https://github.com/huangyu623/xianbuzhushou/releases/download/v3.36/xianbu-v3.36.zip">
+          <a class="btn btn-primary btn-lg" data-zip-url href="https://github.com/huangyu623/xianbuzhushou/releases/download/v3.40/xianbu-v3.40.zip">
             <span class="btn-ico">⬇</span>
             <span><b>下载扩展包</b><small>ZIP · 电脑 / 雨见 / 狐猴</small></span>
           </a>
-          <a class="btn btn-ghost btn-lg" data-js-url href="https://github.com/huangyu623/xianbuzhushou/releases/download/v3.36/xianbu.user.js">
+          <a class="btn btn-ghost btn-lg" data-js-url href="https://github.com/huangyu623/xianbuzhushou/releases/download/v3.40/xianbu.user.js">
             <span class="btn-ico">JS</span>
             <span><b>下载单文件 JS</b><small>iOS Safari / 核心版</small></span>
           </a>
@@ -77,7 +77,7 @@
             <img src="assets/img/icon-goodgirl.webp" width="44" height="36" alt="">
           <div><b>精英预测 · 闪电鸟</b><small>第 4 档 · 1–5 阶详情<br>最佳配队 · 预测胜率</small></div>
         </div>
-        <div class="float-badge"><span class="pulse"></span> 最新 <span data-version>v3.36</span></div>
+        <div class="float-badge"><span class="pulse"></span> 最新 <span data-version>v3.40</span></div>
       </div>
     </div>
   </section>
@@ -85,7 +85,7 @@
   <div class="wrap stats-wrap">
     <div class="stats" aria-label="项目概览">
       <div class="stat"><strong>2</strong><span>安装文件：ZIP + JS</span></div>
-      <div class="stat"><strong>3</strong><span>大重点：一键培育 / 精英预测 / 徽章擦亮</span></div>
+      <div class="stat"><strong>3</strong><span>大重点：一键培育 / 精英预测 / 定点循环</span></div>
       <div class="stat"><strong>9</strong><span>功能页：从口味到精英挑战</span></div>
       <div class="stat"><strong>0</strong><span>额外账号：不登录、不上传存档</span></div>
     </div>
@@ -94,26 +94,27 @@
   <section class="section" id="highlights">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker">HIGHLIGHTS · v3.36</p>
-        <h2>本版重点：徽章擦亮 + 一键培育 + 精英预测</h2>
-        <p>v3.36 在「懒人一键」新增「徽章擦亮」：自动逐个打开已解锁地区的徽章盒，在已获得徽章的画布上模拟真实滑动，达到闪烁档位立即停止，支持进度与停止。新培育屋全流程与「精英预测（原捕捉预测）」双子页继续保留，全部在面板内操作，数据在本地计算。</p>
+        <p class="kicker">HIGHLIGHTS · v3.40</p>
+        <h2>本版重点：定点循环 + 培育屋蛋闪 + 条件威力与追闪</h2>
+        <p>v3.40 把「定点循环 · 指定宝可梦」的未命中保护改为 <b>默认连续 20 次遭遇</b>（面板可配 1–200），并把<b>蛛面板并入主扩展</b>；培育屋排班修掉「唯一一只异色百变怪常驻辅助位」时的误报；招式条件威力改按线上 0.6.41 的配置在运行时计算，追闪改为按同遭遇次数收起并拆出必抓三档。</p>
       </div>
       <div class="highlights">
         <article class="hl-card">
           <div class="hl-top">
             <div class="hl-ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.6" r="5.1"/><path d="M8.9 12.8 7.2 21l4.8-2.5 4.8 2.5-1.7-8.2"/><path d="m9.8 8.8 1.5 1.5 3-3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18.5 3.5v3.6h-3.6"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M5.5 20.5v-3.6h3.6"/></svg>
             </div>
             <span class="hl-badge">新增</span>
           </div>
-          <h3>徽章擦亮</h3>
-          <p>懒人一键新增「徽章擦亮」：自动打开各地区徽章盒，在已获得徽章的画布上模拟真实滑动，把徽章擦到闪烁档位。</p>
+          <h3>定点循环 · 指定宝可梦</h3>
+          <p>蛛面板并入主扩展：游戏页右下角「蛛」入口直接打开完整面板；定点循环只刷你指定的那只宝可梦，抓到即停。</p>
           <ul class="hl-list">
-            <li><b>一键自动擦亮</b>：逐个打开已解锁地区（关都 / 城都 / 丰缘 / 神奥 / 合众 / 卡洛斯）的徽章盒，在已获得徽章的画布上派发真实 pointerdown → pointermove → pointerup，模拟来回滑动。</li>
-            <li><b>达到闪烁立即停</b>：每轮检查档位，达到闪烁（≥90）立即停止；每枚徽章结束走游戏自身的结算与保存，全部完成后自动关闭徽章盒并显示各地区闪烁数量。</li>
-            <li><b>进度与边界</b>：支持进度显示与「停止擦亮」；只处理自己已获得的徽章，需要先解锁神奥地区徽章盒；自动关闭游戏更新提示，其它弹窗提示先手动关闭。</li>
+            <li><b>未命中保护默认 20 次</b>：旧版对自定义单草丛是「连续 3 次遭遇没遇到目标就停」，现在改为「连续 20 次遭遇」才提示停止；面板「未命中保护」可改 1–200，改的数随开始请求发到游戏页。</li>
+            <li><b>候选只取点位可刷</b>：候选来自主世界 zonePool 快照（章内草丛序号 / 整章并集三级兜底，267/267 草丛对得上）；目标不在候选时开始前就拒绝。</li>
+            <li><b>抓到即停、手动优先</b>：目标抓到立刻停；手动停止永远优先；状态栏显示「已连续 N / 20 次没遇到目标」。</li>
+            <li><b>面板真的能打开</b>：修正浮动面板 iframe 地址为 <code>spider/panel.html</code>，manifest 新增 <code>spider/floating.js</code> 注入，入口带 <code>#pcg-spider-dock</code> 标记。</li>
           </ul>
-          <span class="feature-tag">懒人一键 · 模拟滑动 · 实测 48 枚全部闪烁</span>
+          <span class="feature-tag">蛛面板 · 指定宝可梦 · 未命中保护 20 次</span>
         </article>
         <article class="hl-card">
           <div class="hl-top">
@@ -122,15 +123,15 @@
             </div>
             <span class="hl-badge">重点</span>
           </div>
-          <h3>一键培育</h3>
-          <p>适配 0.6.40+ 新培育屋：百变怪自动进辅助位、寄放位亲代、自动收蛋/孵蛋/喂果，把刷蛋与养成的重复动作交给面板。</p>
+          <h3>一键培育 · 双辅助位蛋闪与排班</h3>
+          <p>新培育屋有两个辅助位：蛋闪只认第一个有效 eggs 辅助位、百变怪必须异色（与线上 0.6.41 的 Gr / Il 口径一致）。</p>
           <ul class="hl-list">
-            <li><b>新培育屋全流程</b>：百变怪自动迁入辅助位（辅助位已满会提示先腾位），亲代与训练精灵分开处理；总开关与逐项选择同步。</li>
-            <li><b>自动收蛋 / 孵化 / 喂果</b>：自动收蛋、用游戏接口孵化、喂加速果与闪果；缺闪家族自动换亲代，蛋位满时暂存训练精灵，空位后继续。</li>
-            <li><b>蛋闪预测</b>：寄放位百变怪作为有效亲代（辅助位百变怪只提供倍率），列表显示「再过 N 颗 / 当前」与所需闪果；满级时间适配新卡片 DOM 并计入辅助位经验加成。</li>
-            <li><b>闪蛋标识</b>：孵化器里会闪的蛋显示金框、「预计★异色」与「✦ 闪光 · 名字」，已适配新版 <code>.pen-nest</code> 蛋卡。</li>
+            <li><b>只取第一个有效位、不叠加</b>：按 mons 顺序找第一个「活跃（sup 且非 lay）+ eggs 组 + 异色」的辅助位算倍率（1.05–1.30 档），后面的不叠加。</li>
+            <li><b>非异色不生效</b>：非异色百变怪 Gr() 返回 null，会被 nl() 降为寄放位（lay=1）或移除；预测卡里会写明「第 k 个辅助位在生效 / 为什么没生效」。</li>
+            <li><b>排班不再误报</b>：唯一一只异色百变怪常驻辅助位时，keeper() 现在也能找到它（寄放位 → 活跃辅助位 → 电脑仓库，优先异色），不再报「需要一只可用的百变怪」。</li>
+            <li><b>辅助位不占寄放位</b>：百变怪住辅助位时寄放位全留给亲本 / 练级；寄放位百变怪仍作为有效亲代。</li>
           </ul>
-          <span class="feature-tag">新培育屋 · 自动收蛋/孵蛋/喂果 · 蛋闪预测</span>
+          <span class="feature-tag">双辅助位 · 百变怪必须异色 · 不叠加</span>
         </article>
         <article class="hl-card">
           <div class="hl-top">
@@ -139,18 +140,18 @@
             </div>
             <span class="hl-badge">重点</span>
           </div>
-          <h3>精英预测（捕捉预测）</h3>
-          <p>原「捕捉预测」前移并改名「精英预测」：K 命中列表、标签筛选、垫刀保留，新增「一键精英」双子页——先算清楚，再按顺序打。</p>
+          <h3>条件威力与追闪</h3>
+          <p>招式条件威力改按线上 0.6.41 的真实配置在运行时计算；追闪列表按同遭遇次数收起，必抓拆三档。</p>
           <ul class="hl-list">
-            <li><b>K 命中列表与筛选</b>：当前 K、下一次首领捕捉 K、未来 3000 球命中；每日团闪 / Mega 团 / 阿尔宙斯 / 精英异色 / 普通神兽 / 游走神兽标签多选筛选。</li>
-            <li><b>垫刀</b>：到目标命中 K−5 一次性切换收益图并关闭垫刀，不启动收益图自动刷、不保留章节循环。</li>
-            <li><b>一键精英子页</b>：神兽/联盟列表显示图片、属性、地区/联盟名称；点开看 1–5 阶完成程度与联盟成员；「最佳配队」「预测胜率」可单独试算。</li>
-            <li><b>多选与顺序挑战</b>：「全部计算」算全部可挑战目标胜率；「一键精英」按勾选顺序逐个试算并启动自动配队挑战，只打所选目标，全部 0% 时不启动。</li>
+            <li><b>运行时读线上配置</b>：<code>POWER_IF / POWER_HP / SIGNATURE_POWER / MOVE_POWER_OVERRIDES</code> 直接读游戏配置，静态表只做回退；hex 祸不单行 / 毒液冲击 65→130、硬撑 70→140、喷火 / 喷水 150×HP 比例、抓狂 / 起死回生 20–200 档位、捏碎 120×目标 HP 比例。</li>
+            <li><b>排行与禁招同口径</b>：stab / ranks 的威力按条件上限估值；禁招名单对条件招取上限参与同属性竞争；旧译名统一（清醒 / 抓狂 / 起死回生 / 捏碎）。</li>
+            <li><b>追闪分组</b>：按「同遭遇次数 t.actual.n」收起成组，组头显示 #n、还差多少遇、主地点 / 地区与必抓摘要。</li>
+            <li><b>必抓三档 + 地区筛选</b>：仅无条件必抓 <code>must</code> / 含稳抓 <code>steady</code> / 仅需果 <code>berry</code>；新增地区下拉，选择记到本地。</li>
           </ul>
-          <span class="feature-tag">捕捉预测 · 一键精英 · 1–5 阶详情 · 按顺序挑战</span>
+          <span class="feature-tag">0.6.41 条件威力 · 同遭遇分组 · 必抓三档</span>
         </article>
       </div>
-      <p class="hl-note">徽章擦亮、一键精英与完整精英试战引擎需要扩展版；单文件核心版提供精英预测的 K 列表、筛选与垫刀，以及一键培育、口味等核心功能。数据与结果在本地计算，不额外上传存档。</p>
+      <p class="hl-note">蛛面板（定点循环 / 糖果 / 培育屋排班）、一键精英与徽章擦亮需要扩展版；单文件核心版提供精英预测的 K 列表、筛选与垫刀，以及一键培育、口味等核心功能。数据与结果在本地计算，不额外上传存档。</p>
     </div>
   </section>
 
@@ -175,11 +176,11 @@
             <li>雨见浏览器</li>
             <li>狐猴浏览器</li>
           </ul>
-          <div class="file-line"><span class="name" data-zip-name>xianbu-v3.36.zip</span><span class="ver" data-version>v3.36</span></div>
-          <a class="btn btn-primary btn-block" data-zip-url href="https://github.com/huangyu623/xianbuzhushou/releases/download/v3.36/xianbu-v3.36.zip">下载扩展包</a>
+          <div class="file-line"><span class="name" data-zip-name>xianbu-v3.40.zip</span><span class="ver" data-version>v3.40</span></div>
+          <a class="btn btn-primary btn-block" data-zip-url href="https://github.com/huangyu623/xianbuzhushou/releases/download/v3.40/xianbu-v3.40.zip">下载扩展包</a>
           <div class="hash-row">
             <span>SHA-256</span>
-            <code data-zip-hash>260A851C7C8E3C59A839ED8476224AF41972725E51D56DC6C7F796221B97E623</code>
+            <code data-zip-hash>994167ACC5120BF2862A0E6F59B04D3466F1090594BAE6003A3567B702DA6E53</code>
             <button class="copy-btn" type="button" data-copy="zip">复制</button>
           </div>
         </div>
@@ -196,11 +197,11 @@
             <li>Android 脚本管理器</li>
             <li>Tampermonkey / Userscripts</li>
           </ul>
-          <div class="file-line"><span class="name">xianbu.user.js</span><span class="ver" data-version>v3.36</span></div>
-          <a class="btn btn-ghost btn-block" data-js-url href="https://github.com/huangyu623/xianbuzhushou/releases/download/v3.36/xianbu.user.js">下载单文件 JS</a>
+          <div class="file-line"><span class="name">xianbu.user.js</span><span class="ver" data-version>v3.40</span></div>
+          <a class="btn btn-ghost btn-block" data-js-url href="https://github.com/huangyu623/xianbuzhushou/releases/download/v3.40/xianbu.user.js">下载单文件 JS</a>
           <div class="hash-row">
             <span>SHA-256</span>
-            <code data-js-hash>ACC43248E7C30D8079807182EB46B54550C2A0CA1BCF4AD459C056C0948EDC2E</code>
+            <code data-js-hash>0B1B7058FEBCEBCE67C72FA1597BFC4DA65FBB7285B08E89A0BD6C67A99DEC47</code>
             <button class="copy-btn" type="button" data-copy="js">复制</button>
           </div>
         </div>
@@ -221,6 +222,14 @@
         <p>从每日口味到新培育屋与精英预测，常用流程都在同一个悬浮面板里；不需要额外注册账号。</p>
       </div>
       <div class="features">
+        <article class="feature">
+          <div class="feature-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18.5 3.5v3.6h-3.6"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M5.5 20.5v-3.6h3.6"/></svg>
+          </div>
+          <h3>定点循环 · 蛛面板</h3>
+          <p>蛛面板并入主扩展，右下角入口即可打开；指定某只宝可梦只刷它的草丛，抓到即停，未命中保护默认连续 20 次遭遇（面板可配 1–200）。</p>
+          <span class="feature-tag">指定宝可梦 · 未命中保护</span>
+        </article>
         <article class="feature">
           <div class="feature-ico">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.6" r="5.1"/><path d="M8.9 12.8 7.2 21l4.8-2.5 4.8 2.5-1.7-8.2"/><path d="m9.8 8.8 1.5 1.5 3-3"/></svg>
@@ -276,7 +285,7 @@
       <div class="sec-head">
         <p class="kicker">PREVIEW</p>
         <h2>界面预览</h2>
-        <p>徽章擦亮、一键培育与精英预测的真实面板截图，以及模型工坊。界面以 v3.36 为准，细部以插件内为准。</p>
+        <p>徽章擦亮、一键培育与精英预测的真实面板截图，以及模型工坊。界面以 v3.40 为准，细部以插件内为准。</p>
       </div>
       <div class="shots">
         <figure class="shot hot">
@@ -319,7 +328,7 @@
           </summary>
           <div class="acc-body">
             <ol>
-              <li>下载 <code>xianbu-v3.36.zip</code>，解压到不含中文和空格的文件夹，确认根目录直接有 <code>manifest.json</code>。</li>
+              <li>下载 <code>xianbu-v3.40.zip</code>，解压到不含中文和空格的文件夹，确认根目录直接有 <code>manifest.json</code>。</li>
               <li>打开 <code>chrome://extensions</code> 或 <code>edge://extensions</code>，开启「开发者模式」，点「加载已解压的扩展程序」选择该文件夹。</li>
               <li>打开或刷新游戏页面，点右下角像素仙子伊布图标。</li>
             </ol>
@@ -390,40 +399,42 @@
       </div>
       <div class="update-list" id="update-list">
         <article class="update current">
-          <div class="update-ver"><strong>v3.36</strong><small>最新</small><span class="new-tag">当前版</span></div>
+          <div class="update-ver"><strong>v3.40</strong><small>最新</small><span class="new-tag">当前版</span></div>
           <div class="update-body">
-            <h3>懒人一键新增「徽章擦亮」</h3>
+            <h3>定点循环未命中保护 20 次（可配）+ 蛛面板并入主扩展 + 培育屋排班修正</h3>
             <ul>
-              <li>懒人一键新增「徽章擦亮」页签与「一键擦亮」按钮：自动逐个打开已解锁地区的徽章盒，在每枚已获得徽章的画布上模拟真实 pointer 滑动（pointerdown → pointermove → pointerup），达到闪烁（≥90）立即停止；支持进度显示与停止。</li>
-              <li>每枚徽章结束走游戏自己的结算与保存；全部完成后自动关闭徽章盒并显示各地区闪烁数量（如「关都 8/8」）。只处理已获得徽章；需要先解锁神奥地区徽章盒。</li>
-              <li>自动关闭游戏更新提示「有什么新内容？」；其它游戏弹窗提示先手动关闭。保留 v3.35 的全屏/宽屏培育屋满级时间修复，以及 v3.34 的精英预测/一键精英等。</li>
+              <li>定点循环「指定宝可梦」：未命中保护改为「连续 20 次遭遇没遇到目标」才提示停止（旧版自定义单草丛算 3 次就停），面板新增「未命中保护」输入框（1–200，默认 20），改的数随开始请求下发到游戏页；抓到即停、手动停止永远优先。</li>
+              <li>蛛面板并入主扩展：iframe 地址修正为 spider/panel.html，manifest 新增 spider/floating.js 注入，入口带 #pcg-spider-dock 标记，游戏页右下角可直接打开完整面板。</li>
+              <li>培育屋排班：唯一一只异色百变怪常驻辅助位时不再误报「需要一只可用的百变怪」；keeper() 按 寄放位 → 活跃辅助位 → 电脑仓库 查找并优先异色；dittoInSupport / hasDitto 只认异色。</li>
+              <li>招式：捏碎静态回退 100 → 120；禁招旧译名统一（清醒 / 抓狂 / 起死回生 / 捏碎）；tools/verify-moves.cjs 支持在解压包内直接运行。</li>
             </ul>
           </div>
         </article>
         <article class="update">
-          <div class="update-ver"><strong>v3.35</strong><small>历史版本</small></div>
+          <div class="update-ver"><strong>v3.39</strong><small>历史版本</small></div>
           <div class="update-body">
-            <h3>全屏/宽屏培育屋满级时间修复</h3>
+            <h3>条件威力按线上 0.6.41 重做 + 双辅助位蛋闪校正 + 追闪同遭遇分组</h3>
             <ul>
-              <li>修复电脑全屏/宽屏下培育屋寄放卡片「预计满级 … 北京 …」被裁切的问题：含 ETA 的寄放网格行高由固定 66px 改为 minmax(66px, auto)，让卡片、网格与寄放区随满级时间标签增高。</li>
-              <li>1920×1080 与 1383×900 宽屏、4 张寄放卡（含「3天5时40分 北京 01-04 00:40」等长日期）实测完整显示；其余功能保持 v3.34。</li>
+              <li>条件威力：运行时读 POWER_IF / POWER_HP / SIGNATURE_POWER / MOVE_POWER_OVERRIDES，静态表只做回退；排行与禁招按条件上限口径。</li>
+              <li>培育屋蛋闪：百变怪必须异色；只取第一个有效 eggs 辅助位、不叠加；lay=1 不生效；预测卡写明哪个辅助位在生效。</li>
+              <li>追闪：按同遭遇次数 t.actual.n 收起成组；仅必捕获拆为 仅无条件必抓 / 含稳抓 / 仅需果 三档。</li>
             </ul>
           </div>
         </article>
         <article class="update">
-          <div class="update-ver"><strong>v3.34</strong><small>历史版本</small></div>
+          <div class="update-ver"><strong>v3.38</strong><small>历史版本</small></div>
           <div class="update-body">
-            <h3>精英双子页签 + 一键精英详情与顺序挑战 + 闪蛋标识与盖诺赛克特修复</h3>
+            <h3>定点循环指定宝可梦 + 垫刀手动停止 + 图鉴补全分类 + 晶洞按钮修复</h3>
             <ul>
-              <li>精英预测内新增「精英预测 / 一键精英」双子页签；一键精英支持神兽/联盟列表、1–5 阶详情、最佳配队/预测胜率、全部计算与按勾选顺序挑战。</li>
-              <li>闪光追踪取消「提前 N 遇切回」设置，恢复固定阈值（默认最晚 20 遇）；保留自动捕捉检查。</li>
-              <li>培育屋适配 0.6.40+ 新孵化器蛋卡 .pen-nest，恢复闪蛋金框与「预计★异色」标识；盖诺赛克特卡带形态不再作为精英档位显示。</li>
+              <li>定点循环新增「指定宝可梦」下拉：候选只取当前点位真实可刷物种，点到开始只刷该物种的草丛。</li>
+              <li>精英预测（垫刀）新增「停止垫刀 / 停止切换 / 已停止」按钮；图鉴补全对只能进化 / 礼物 / 孵蛋获取的目标改为先刷幼体或明确跳过。</li>
+              <li>蛛图标不再误删游戏自己的 data-edge 节点；晶洞预测按钮 8 个宿主选择器探测 + 兜底轮询修复。</li>
             </ul>
           </div>
         </article>
       </div>
       <div class="update-actions">
-        <a class="btn btn-sm btn-ghost" data-release-url href="https://github.com/huangyu623/xianbuzhushou/releases/tag/v3.36" target="_blank" rel="noopener">查看全部更新 <span class="btn-arrow">↗</span></a>
+        <a class="btn btn-sm btn-ghost" data-release-url href="https://github.com/huangyu623/xianbuzhushou/releases/tag/v3.40" target="_blank" rel="noopener">查看全部更新 <span class="btn-arrow">↗</span></a>
         <a class="link-btn" href="#download">回到下载</a>
       </div>
     </div>
@@ -499,7 +510,7 @@
         <div class="footer-col">
           <h4>项目</h4>
           <a href="https://github.com/huangyu623/xianbuzhushou" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-          <a data-release-url href="https://github.com/huangyu623/xianbuzhushou/releases/tag/v3.36" target="_blank" rel="noopener">最新 Release ↗</a>
+          <a data-release-url href="https://github.com/huangyu623/xianbuzhushou/releases/tag/v3.40" target="_blank" rel="noopener">最新 Release ↗</a>
           <a href="https://raw.githubusercontent.com/huangyu623/xianbuzhushou/main/xianbu-update.json" target="_blank" rel="noopener">更新源 JSON ↗</a>
         </div>
         <div class="footer-col">
