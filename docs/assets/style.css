@@ -265,7 +265,7 @@ code { font-family: var(--mono); }
 .feature-tag { display: inline-block; margin-top: 13px; padding: 3px 8px; border-radius: 999px; background: #fbf3f7; color: #9b4c69; font-size: 10px; font-weight: 800; }
 
 /* ---------- 本版重点 ---------- */
-.highlights { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 30px; }
+.highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
 .hl-card {
   position: relative; overflow: hidden;
   background:
@@ -496,4 +496,9 @@ code { font-family: var(--mono); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* v3.36：重点区有 3 张卡（徽章擦亮 / 一键培育 / 精英预测）；窄屏改为单列，避免三列挤压。 */
+@media (max-width: 1120px) {
+  .highlights { grid-template-columns: 1fr; }
 }
