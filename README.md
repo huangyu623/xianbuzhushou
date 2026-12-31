@@ -5,9 +5,19 @@
 - 官网：https://huangyu623.github.io/xianbuzhushou/
 - 发布页：https://github.com/huangyu623/xianbuzhushou/releases
 - 更新清单：https://raw.githubusercontent.com/huangyu623/xianbuzhushou/main/xianbu-update.json
-- 当前版本：v3.35
+- 当前版本：v3.36
 
 > **页签说明**：原「离线预测」入口与页面已移除；原「捕捉预测」已前移并改名为「精英预测」，K 命中列表、标签筛选、垫刀等功能保留。一键口味、一键培育、精英预测（含一键精英）等在线功能正常。
+
+## v3.36 更新重点：懒人一键新增「徽章擦亮」
+
+- 「懒人一键」新增 **徽章擦亮** 页签与 **一键擦亮** 按钮。
+- 一键自动逐个打开已解锁地区的徽章盒（关都 / 城都 / 丰缘 / 神奥 / 合众 / 卡洛斯），在每枚已获得徽章的 canvas 上模拟真实页面滑动（`pointerdown → pointermove → pointerup`），每轮检查档位，达到 **闪烁（≥90）** 立即停止；每枚结束都走游戏自己的结算保存。
+- 支持进度显示与「停止擦亮」；完成后自动关闭徽章盒并显示各地区闪烁数量（如「关都 8/8」）。
+- 只处理自己已获得的徽章；需要先解锁神奥地区徽章盒；徽章每周会掉一档，建议定期使用。
+- 会自动关闭游戏更新提示「有什么新内容？」；其它游戏弹窗会提示先手动关闭后再点。
+- 属于扩展版功能；单文件核心版不包含懒人扩展页与徽章桥。
+- 实测（测试存档 48 枚地区徽章初始暗淡）：最终 ZIP 一键后 6 个地区各 8/8 闪烁、`best=8`、徽章盒关闭、无错误。
 
 ## v3.35 更新重点：全屏/宽屏培育屋「满级时间」修复
 
@@ -32,21 +42,21 @@
 ## 安装与更新
 
 - 桌面 Chrome / Edge：扩展管理 → 开发者模式 →「加载已解压的扩展程序」→ 选择解压后直接包含 `manifest.json` 的目录。
-- 雨见 / 狐猴：把 `xianbu-v3.35.zip` 完整解压后选择直接包含 `manifest.json` 的那一层文件夹（ZIP 内为 ASCII 路径，`manifest.json` 为首条目）。
+- 雨见 / 狐猴：把 `xianbu-v3.36.zip` 完整解压后选择直接包含 `manifest.json` 的那一层文件夹（ZIP 内为 ASCII 路径，`manifest.json` 为首条目）。
 - iOS / 脚本管理器：安装 `xianbu.user.js`（单文件核心版）；一键精英与完整离线试战引擎需要扩展版。
 - 扩展内「在线更新」会读取本仓库更新清单；也可在发布页手动下载。Release 页面同时提供 SHA-256 校验值，安装前请核对。
 
 ## 兼容与测试范围
 
 - 桌面 Chromium 离线模拟测试（Windows、Node.js v24.18.0、Playwright、Chromium headed）；离线游戏包 0.6.401（Build facbf5cb7b）。
-- 最终 ZIP 静态校验 OK；1920×1080 / 1383×900 宽屏 4 卡 ETA 实测完整显示；v3.34/v3.33/v3.32 回归通过（功能页、捕捉预测、单文件、筛选、口味、一键培育、培育守卫、自动吃果恢复、精英子页、蛋卡标识）。
+- 最终 ZIP 静态校验 OK；徽章擦亮端到端测试（48/48 闪烁、6 区各 8/8）通过；1920×1080 / 1383×900 宽屏 4 卡 ETA 实测完整显示；v3.34/v3.33/v3.32 回归通过（功能页、捕捉预测、单文件、筛选、口味、一键培育、培育守卫、自动吃果恢复、精英子页、蛋卡标识）。
 - **未在真实安卓狐猴 / iOS 雨见 / 真机脚本管理器验证**；未在真实账号完整打完精英战（只验证到自动配队挑战启动）；未长时间实测闪光追踪、培育与口味喂食。
 
 ## 校验（SHA-256）
 
-- `仙布助手-v3.35.zip` / `xianbu-v3.35.zip`：`C3DE52F201090D746EE357A75B67416AC682EC477FA166900CEC3EA44BD23519`（6,484,842 bytes）
-- `仙布助手-v3.35.user.js` / `xianbu.user.js`：`68BF19CCEB263EB88AA8F2E8B5C25BD1FD2411F1293F921DBDE7C09486A4CE55`（5,030,742 bytes）
+- `仙布助手-v3.36.zip` / `xianbu-v3.36.zip`：`260A851C7C8E3C59A839ED8476224AF41972725E51D56DC6C7F796221B97E623`（6,491,976 bytes）
+- `仙布助手-v3.36.user.js` / `xianbu.user.js`：`ACC43248E7C30D8079807182EB46B54550C2A0CA1BCF4AD459C056C0948EDC2E`（5,030,742 bytes）
 
-发布页：https://github.com/huangyu623/xianbuzhushou/releases/tag/v3.35
+发布页：https://github.com/huangyu623/xianbuzhushou/releases/tag/v3.36
 
 更新清单：https://raw.githubusercontent.com/huangyu623/xianbuzhushou/main/xianbu-update.json
