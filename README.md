@@ -5,11 +5,28 @@
 - 官网：https://huangyu623.github.io/xianbuzhushou/
 - 发布页：https://github.com/huangyu623/xianbuzhushou/releases
 - 更新清单：https://raw.githubusercontent.com/huangyu623/xianbuzhushou/main/xianbu-update.json
-- 当前版本：v3.31
+- 当前版本：v3.32
 
-> **重要提示（v3.20 起）**：由于作者本次更新幅度较大，为避免因玩家不满意导致版本回调，**离线预测、一键培育、一键口味暂时下线**。点击这三个入口不再进入对应页面，而是弹出说明窗口；具体上线时间视作者二次补丁或 yolo 修复情况而定。v3.31 保持该策略不变。
+> **重要提示**：主面板里的「离线预测」页签自 v3.20 起仍为下线说明弹窗（点击弹窗说明，Esc / 遮罩可关）。**v3.32 起「一键口味」「一键培育」已修复恢复**，不再弹出下线说明；旧版后台自动培育循环也重新启用（走新培育屋存档接口）。
 
-## v3.31 更新重点：预测恢复 + 交换时间对齐 + 提示品牌统一 + 狐猴/单文件双装修复
+## v3.32 更新重点：一键口味推荐修正 + 一键培育适配新培育屋
+
+- **一键口味推荐改按原始种族值**
+  - 提升项（↑）固定为**原始种族值较高的攻击 / 特攻**（atk / spa 中较高的一项）；两项相同时依次用当前实际攻击/特攻、最强招式伤害、攻击优先打破平局。
+  - 降低项（↓）先找**减速度**的口味；预测里没有减速度时，再找**减另一项较低的攻击 / 特攻**的口味；按口味预测顺序先到哪个用哪个。
+  - **不再把防御 / 特防当作默认提升项**；持续存在的「辅助优先」选项及其规则已移除，旧的「辅助优先 / 精确喜欢目标」配置会强制迁移到新规则（`recommend = order`、`policy = few`）。
+  - 例：烈咬陆鲨（atk 130 / spa 80）→ 推荐 ↑攻击、↓特攻，计划优先 ↑攻击 ↓速度；焰白酋雷姆（atk 120 / spa 170）→ 推荐 ↑特攻、↓攻击，计划优先 ↑特攻 ↓速度；喷火龙 / 超梦 ↑特攻；卡比兽 ↑攻击。
+  - 说明：本版改的是**推荐与选方案**（`recommendTaste`、`planByDownPriority`、`choosePlan` 的 order 模式）；真正喂食仍走原有口味页面点击流程。
+- **一键培育适配 0.6.40+ 新培育屋（纯存档接口）**
+  - 不再依赖旧版培育屋 `#pen-*` 页面点击与槽位定位；改用游戏公开的培育屋接口：`Game.pension()` / `penOpen()`、`Game.toPension()` / `fromPension()`、`Game.hatchEgg()`、`Game.usePensionBerry()`、`Game.feedDittoBerry()`、`Game.pensionTick()`。
+  - **百变怪改为辅助位**：启动 / 核对时先把旧档寄放位中的百变怪迁到辅助位（先 `pensionTick()` 触发游戏自带的旧档迁移；辅助位已满时不擅自赶走已有辅助，并给出明确提示）；亲代与训练精灵只使用寄放位。
+  - **自动收蛋 / 孵蛋**：优先用 `Game.eggReady` + `Game.hatchEgg(egg.uid)` 纯接口收蛋；**自动喂果**：加速果改用 `Game.usePensionBerry()`，闪果改用 `Game.feedDittoBerry()`（并校验消耗/生效），不再要求先切到培育屋页面。
+  - **异色百变怪辅助倍率**：蛋预测 / 闪果判断会计入辅助位异色百变怪的 `supportRank` 倍率（1.03–1.30，含「提升」辅助 +1 阶）；预测缓存的 key 包含培育屋成员的 uid / id / 闪光 / sup / rank 等，换百变怪或等阶会重新计算；只对下一颗及之后要下的蛋生效（已下的蛋 `sd` 已固定）。
+  - 恢复 v3.32 版一键培育总开关与旧版自动培育循环（`NURSERY_AUTO_DISABLED = false`），v3.27 的「加载时清理 `sylveonHelper.auto`」迁移块已移除；旧 `sylveonHelper.auto` 状态可继续使用。
+  - 一键口味 / 一键培育页签已去掉下线标记与「暂时下线」标题。
+- **保留 v3.31 / v3.30**：对战塔 / 糖果塔离线预测适配 0.6.401（`facbf5cb7b`）；一键交换时间与交易清单同源；提示统一为「仙布助手」；闪光追踪扩展 + 单文件双装保护；垫刀到点一次性切章（不启动收益图自动刷、不开启章节循环）。
+
+## v3.31 更新重点（沿用）：预测恢复 + 交换时间对齐 + 提示品牌统一 + 狐猴/单文件双装修复
 
 - **对战塔 / 糖果塔离线预测适配 0.6.401**：当前游戏构建 `facbf5cb7b`（v0.6.401，`app.95b6422fe0.js`）加入离线预测已核验构建；此前返回的「当前游戏构建未验证（facbf5cb7b），离线预测暂不可用」已解除。历史已核验构建 `94ea9c5723`、`89eb0ac82c`、`e2057e16bb` 保留。
   - 覆盖入口：标题页「离线预测」卡片（糖果塔 100 次取样 / 对战塔单次）、一键配队 → 糖果工厂 → 离线预测 / 预测这局。
@@ -55,7 +72,7 @@
 ## v3.27 更新重点（沿用）：停用后台自动培育，修复自动跳培育屋
 
 - 一键培育自 v3.20 起已下线，但旧版后台「自动培育 / 自动孵蛋」仍可能根据旧 `localStorage` 状态继续运行。游戏 0.6.40 培育屋改版后旧槽位定位失效，会反复把页面切到培育屋并报「找不到培育屋位置」。
-- **v3.27 加载时清理旧版 `sylveonHelper.auto` 自动状态**（`on` / 训练精灵快照 / 孵蛋选择），后台自动培育与自动孵蛋循环不再启动；一键培育入口仍保持下线说明弹窗。
+- **v3.27 加载时清理旧版 `sylveonHelper.auto` 自动状态**（`on` / 训练精灵快照 / 孵蛋选择），后台自动培育与自动孵蛋循环不再启动；一键培育入口仍保持下线说明弹窗。（**v3.32 已恢复**一键培育与后台自动培育：改用新培育屋存档接口，旧 `sylveonHelper.auto` 清理已移除，见上。）
 - 不会再自动切换到培育屋；**手动在游戏内使用培育屋/孵蛋不受影响**。之前由扩展自动放入培育屋的精灵，如需恢复请在游戏内手动调整。
 - 如果你导出的日志仍显示旧版本（如 v3.20），请确认浏览器中加载的扩展目录已换成 v3.31，并在扩展管理页重新加载、刷新游戏页。
 - 其余功能与 v3.26 相同（捕捉预测多标签、垫刀开关、收益图中文章节名等）。
@@ -114,15 +131,15 @@
 
 ## 安装包
 
-- `仙布助手-v3.31.zip` — 扩展包（Chrome / Edge / 雨见 / 狐猴），解压后加载目录；
-- `仙布助手-v3.31.user.js` — 单文件核心版（iOS Userscripts / Tampermonkey / 狐猴）；
-- `xianbu-v3.31.zip` / `xianbu.user.js` — 与上面两个文件**字节一致**的 ASCII 文件名副本，仅在手机浏览器对中文文件名不友好时使用。
+- `仙布助手-v3.32.zip` — 扩展包（Chrome / Edge / 雨见 / 狐猴），解压后加载目录；
+- `仙布助手-v3.32.user.js` — 单文件核心版（iOS Userscripts / Tampermonkey / 狐猴）；
+- `xianbu-v3.32.zip` / `xianbu.user.js` — 与上面两个文件**字节一致**的 ASCII 文件名副本，仅在手机浏览器对中文文件名不友好时使用。
 
-Release 页资源名：`xianbu-v3.31.zip`、`xianbu.user.js`。
+Release 页资源名：`xianbu-v3.32.zip`、`xianbu.user.js`。
 
 ## 使用说明
 
-1. 扩展管理页开启开发者模式 →「加载已解压的扩展程序」选择解压后的 `仙布助手-v3.31` 目录（或 ZIP 解压后**直接包含 `manifest.json` 的那一层**）→ 刷新游戏页；点击右下角启动按钮打开面板，再点「捕捉预测」。
+1. 扩展管理页开启开发者模式 →「加载已解压的扩展程序」选择解压后的 `仙布助手-v3.32` 目录（或 ZIP 解压后**直接包含 `manifest.json` 的那一层**）→ 刷新游戏页；点击右下角启动按钮打开面板，再点「捕捉预测」。
 2. 直接查看多标签列表：灰色行只显示有命中的 K 与对应标签；同一 K 命中多个目标时标签会并排显示。
 3. 要使用自动垫刀：先选好「收益图」章节与至少一个「垫刀停止」目标，再打开「垫刀」开关；状态栏显示监控中的当前 K 与停止点（目标命中 K − 5）。
 4. 保持一个会消耗 K 的流程运行（例如团闪等会进入 `bosscatch` 的玩法）。当 K 到达所选目标命中 K − 5（提前 5 球）时，扩展会一次性切到所选收益图章节并关闭开关；此时请按你的计划接手，把命中球留给目标。
@@ -130,11 +147,11 @@ Release 页资源名：`xianbu-v3.31.zip`、`xianbu.user.js`。
 
 ## 移动端安装与导入（雨见 / 狐猴）
 
-有用户反馈新包无法导入，v3.30–v3.31 已做以下兼容调整，但**未在真机验证**，如仍失败请按最后的清单提供信息：
+有用户反馈新包无法导入，v3.30–v3.32 已做以下兼容调整，但**未在真机验证**，如仍失败请按最后的清单提供信息：
 
 1. **先解压 ZIP 再加载目录**：在文件管理器把 ZIP 完整解压到手机存储，进入扩展管理 → 开启开发者模式 →「加载已解压的扩展程序 / 加载本地扩展」，选择**直接包含 `manifest.json` 的那一层文件夹**。不要选上一级文件夹，也不要选压缩包本身（除非浏览器明确提供「从 ZIP 安装」且支持直接选文件）。
 2. **ZIP 不要二次压缩**：本包 ZIP 根目录就是 `manifest.json`，没有外层文件夹；不要把它再放进另一个文件夹/压缩包导入。
-3. **单文件版**：`仙布助手-v3.31.user.js` 需要脚本管理器（Tampermonkey 等支持 `document-start` 页面注入的脚本管理器）。iOS 雨见请使用 Userscripts 的 page 注入。装有扩展版时一般无需再装单文件版，二选一即可。
+3. **单文件版**：`仙布助手-v3.32.user.js` 需要脚本管理器（Tampermonkey 等支持 `document-start` 页面注入的脚本管理器）。iOS 雨见请使用 Userscripts 的 page 注入。装有扩展版时一般无需再装单文件版，二选一即可。
 4. **浏览器选择器限制**：部分「狐猴 Beta」的文件选择器只让选媒体文件，无法选择 ZIP / 解压目录；普通版狐猴通常可以。雨见等浏览器的本地 `.js` 选择器有时不显示文件，可改用「从链接安装」脚本，或使用扩展版。
 5. **旧版 Chromium 内核**：本扩展为 MV3、`minimum_chrome_version` 111，权限含 `offscreen` 与 `scripting`。如果浏览器内核过旧，导入会失败或扩展不启动；请先升级浏览器，或改用单文件版。
 6. **更新后仍显示旧版本**：在扩展管理页移除/重新加载扩展目录并刷新游戏页；只覆盖文件而不重新加载，浏览器可能仍运行旧代码。
@@ -162,14 +179,18 @@ Release 页资源名：`xianbu-v3.31.zip`、`xianbu.user.js`。
 - **一键交换时间**：只读取 `core.tradeOrders()` 中订单的 `order.expires` 与游戏时钟用于显示，不修改订单或存档；无订单时只读 `CONFIG.WORLD_TRADE.SHINY_LIFE`。
 - **扩展标记**：新增 `src/ext-marker.js`（仅扩展版，MAIN world document_start）写入全局/HTML 属性；单文件构建已排除该文件。单文件 `shiny/grass-watch.js` 检测到扩展标记时跳过自身沙盒；未检测到扩展时仍走原有 EMBED 页面内沙盒。扩展权限、host_permissions 未新增。
 
+- **v3.32 新增/变更（一键培育，纯存档接口）**：`src/main.js` 的 `applyNurserySet` 改用 `pensionTick` / `fromPension` / `toPension`；`ensureDittoSupport` 先触发游戏自带的旧档迁移，辅助位已满时返回明确错误且不替换已有辅助；`hatchReadyEggsByGame` 用 `eggReady` + `hatchEgg(uid)`；加速果用 `usePensionBerry`、闪果用 `feedDittoBerry`（并校验变化）；亲代候选与蛋预测跳过辅助位、只认寄放位；异色百变怪辅助的 `supportRank` 倍率计入 `nextEggShinyNeed` 与 `shinyEggPrediction`。不新增网络请求、不新增扩展权限，与在游戏内手动培育/喂果/孵蛋等效。
+- **v3.32 新增/变更（一键口味，推荐算法）**：`src/core.js` 的 `recommendTaste` 改按原始种族值决定 atk / spa 提升项，`planByDownPriority` 只接受提升原始攻击/特攻的方案、先减速度再减另一项较低攻击/特攻；喂食执行仍走原有页面点击流程（`runFlavorByClicks`），不直接写存档。`loadOpts` 强制 `order/few`，旧 `support` 配置迁移；页面已无「辅助优先」入口。
+- **v3.32 其他**：移除 v3.27 的 `sylveonHelper.auto` 清理迁移块，`NURSERY_AUTO_DISABLED = false`，口味/培育页签恢复在线；本版新增注释与更新日志同样不含旧品牌名称；权限（storage / tabs / alarms / power / scripting / offscreen）与 host_permissions 未变。
+
 ## 校验（SHA-256）
 
-- `仙布助手-v3.31.zip`：`1F3E3BA45ADE8C0F89D74D9B1031EA0737FC883E5B6DF38852B810B62577DA9E`（6,463,657 bytes）
-- `仙布助手-v3.31.user.js`：`7DFAE2D3D662538279367036F6AC7F80799542B8FBB0954AF848237F8E1601B3`（4,977,669 bytes）
+- `仙布助手-v3.32.zip`：`C0D5591E08CCEBBF88E9FEA2374A85ED4EEE6879E1E68A515A6028F816DCCB3C`（6,467,056 bytes）
+- `仙布助手-v3.32.user.js`：`F352456D6ACD47279FF33FD9E09ADBB682475F5B0D306BE20860114BD09128A1`（4,988,511 bytes）
 
-（ZIP 无法包含自身哈希；ZIP 与单文件哈希同时记录在 `v3.31-hashes.txt`、`_build-v3.31/v3.31-hashes.txt` 与外部更新清单 `_build-v3.31/update.json` / `xianbu-update.json` 中。`xianbu-v3.31.zip` 与 `xianbu.user.js` 是上述两个文件的字节一致副本，哈希相同。）
+（ZIP 无法包含自身哈希；ZIP 与单文件哈希同时记录在 `v3.32-hashes.txt`、`_build-v3.32/v3.32-hashes.txt` 与外部更新清单 `_build-v3.32/update.json` / `xianbu-update.json` 中。`xianbu-v3.32.zip` 与 `xianbu.user.js` 是上述两个文件的字节一致副本，哈希相同。）
 
-完整更新日志见更新清单（`xianbu-update.json` / `update.json`）。本版已发布到 GitHub Release v3.31（https://github.com/huangyu623/xianbuzhushou/releases/tag/v3.31 ），在线更新源（raw main 与官网）已同步为 v3.31；扩展内「检查更新」会提示 v3.31。
+完整更新日志见更新清单（`xianbu-update.json` / `update.json`）。本版已发布到 GitHub Release v3.32（https://github.com/huangyu623/xianbuzhushou/releases/tag/v3.32 ），在线更新源（raw main 与官网）已同步为 v3.32；扩展内「检查更新」会提示 v3.32。
 
 支持环境：桌面 Chrome / Edge、雨见浏览器（Rainsee）、狐猴浏览器（Lemur）加载扩展包获得完整功能；iOS Safari 使用单文件核心版。主页离线预测卡片依赖扩展沙盒，单文件核心版不包含此卡片。
 
